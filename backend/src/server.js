@@ -1,3 +1,5 @@
-import {app} from './app.js';
-const port=Number(process.env.PORT||3000);
-app.listen(port,'127.0.0.1',()=>console.log(`EcoAula lista en http://localhost:${port}`));
+import { app } from "./app.js";
+const port = Number(process.env.PORT || 3000);
+app.listen(port, "127.0.0.1", () =>
+  console.log(`EcoAula lista en http://localhost:${port}`),
+);

@@ -1,8 +1,9 @@
-import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-const location = process.env.DATABASE_PATH || 'data/ecoaula.sqlite';
-if (location !== ':memory:') mkdirSync(dirname(resolve(location)), { recursive: true });
+import { DatabaseSync } from "node:sqlite";
+import { mkdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+const location = process.env.DATABASE_PATH || "data/ecoaula.sqlite";
+if (location !== ":memory:")
+  mkdirSync(dirname(resolve(location)), { recursive: true });
 export const db = new DatabaseSync(location);
 db.exec(`PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;
 CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,name TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'student',createdAt TEXT NOT NULL);
