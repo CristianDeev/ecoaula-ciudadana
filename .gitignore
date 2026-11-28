@@ -5,3 +5,5 @@ data/
 *.sqlite*
 coverage/
 *.log
+cookies.txt
+work/
