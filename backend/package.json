@@ -1,0 +1,1 @@
+{"name":"ecoaula-api","private":true,"type":"module","scripts":{"start":"npm --prefix .. start","seed":"npm --prefix .. run seed"}}
