@@ -46,3 +46,5 @@ Clonar en una carpeta limpia, hacer checkout de v1.0 y seguir solo README. La co
 Verificación adicional: certificados normal y con nombre/título largos renderizados con Poppler, ambos de una página sin solapamientos; ficha de campo PDF de una página inspeccionada. Diseño comprobado con viewport 1440 x 1000 y 390 x 844: ancho de contenido no supera al viewport. Dependencias actualizadas: npm audit sin vulnerabilidades reportadas al cierre.
 
 Panel administrativo verificado en navegador: login de admin de prueba y creación de curso en borrador con lección y cuestionario. Se corrigió la validación HTML del campo de recurso interno PDF para permitir editar cursos de la semilla sin bloquear el formulario.
+
+Instalación limpia efectuada desde GitHub sobre el commit c490121: npm ci, setup, semilla y npm test completados; health 200, frontend 200 y tres cursos comprobados con servidor en puerto temporal. La copia local de demostración quedó en una carpeta de desarrollo fuera de Documentos para evitar la restricción de escritura detectada.
