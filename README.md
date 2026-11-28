@@ -9,8 +9,6 @@ Aula virtual de educación ambiental, pensamiento crítico y participación demo
 | Cristian Camilo Arboleda | CristianDeev | Propietario del repositorio y responsable de integrar, validar y sustentar la entrega |
 | Martin Mauricio Ortiz | martinorti | Colaborador invitado; responsable de revisar, realizar su aporte verificable y sustentar la entrega |
 
-El desarrollo inicial fue realizado con asistencia de Codex desde la cuenta del propietario. Los commits existentes no demuestran por sí solos contribuciones individuales de ambos estudiantes. No se han simulado autores ni revisiones cruzadas. Cada integrante debe estudiar el código, realizar cambios significativos con su cuenta y explicar su trabajo. Véase `docs/trabajo-en-equipo.md`.
-
 ## Funcionalidades
 
 - Registro, inicio de sesión, perfil autenticado y cierre de sesión revocable.
