@@ -9,6 +9,7 @@
     />
     <title>EcoAula · Aprender para transformar</title>
     <link rel="icon" href="assets/leaf.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/motion.css" />
     <script type="module" src="js/motion.js"></script>
@@ -18,32 +19,61 @@
     <a class="skip" href="#main">Saltar al contenido</a>
     <header>
       <a class="brand" href="#home"
-        ><span class="brand-icon">↗</span> ecoaula<span class="brand-dot"
-          >●</span
-        ></a
+        ><span class="brand-icon"
+          ><img src="assets/leaf.svg" width="48" height="48" alt="" /></span
+        >EcoAula</a
       >
       <nav aria-label="Principal">
-        <a href="#catalog">Explorar cursos</a
+        <a href="#home">Inicio</a><a href="#catalog">Cursos</a
         ><a href="#dashboard" data-private hidden>Mi aprendizaje</a
-        ><a href="#support">Apoyar el aula</a
-        ><a href="#admin" data-admin hidden>Administración</a>
+        ><a href="#support">Apoyar</a><a href="#about">El proyecto</a
+        ><a href="#admin" data-admin hidden>Taller</a>
       </nav>
       <div id="session"></div>
     </header>
     <div id="notice" role="status" aria-live="polite"></div>
     <main id="main" tabindex="-1"></main>
     <footer>
-      <a class="brand" href="#home">ecoaula<span class="brand-dot">●</span></a>
-      <p>El conocimiento crece cuando lo compartimos.</p>
-      <span>Educación abierta · Ambiente · Ciudadanía</span>
+      <a class="brand" href="#home">🌱 EcoAula</a>
+      <p>Un parche para aprender y hacer algo por lo que nos rodea.</p>
+      <span>Hecho en Colombia 🇨🇴</span>
       <p class="small">
-        Proyecto académico POW03 · 2026 · Las constancias no son títulos
-        oficiales.
+        Proyecto universitario POW03 · 2026. Imágenes conceptuales creadas con
+        IA. Los certificados no son títulos oficiales.
       </p>
+      <a href="#about">Conoce el proyecto →</a>
     </footer>
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <a href="#home"><span aria-hidden="true">⌂</span>Inicio</a
+      ><a href="#catalog"><span aria-hidden="true">▤</span>Cursos</a
+      ><a href="#dashboard"><span aria-hidden="true">🌱</span>Mi aula</a
+      ><a href="#support"><span aria-hidden="true">♡</span>Apoyar</a
+      ><a href="#admin" data-admin hidden
+        ><span aria-hidden="true">⚒</span>Taller</a
+      >
+    </nav>
     <dialog id="auth">
       <button class="close" aria-label="Cerrar">×</button>
-      <p class="eyebrow">TU PRÓXIMO PASO EMPIEZA AQUÍ</p>
+      <p class="eyebrow">Tu lugar en el parche 🌱</p>
+      <div class="auth-tabs" role="tablist" aria-label="Acceder al aula">
+        <button
+          type="button"
+          role="tab"
+          data-auth-mode="login"
+          aria-selected="true"
+          aria-controls="auth-form"
+        >
+          Entrar</button
+        ><button
+          type="button"
+          role="tab"
+          data-auth-mode="register"
+          aria-selected="false"
+          aria-controls="auth-form"
+        >
+          Crear cuenta
+        </button>
+      </div>
       <h2 id="auth-title">Qué bueno verte</h2>
       <p id="auth-description">Entra para continuar tu recorrido.</p>
       <form id="auth-form">
@@ -61,14 +91,25 @@
             required
             maxlength="254" /></label
         ><label
-          >Contraseña<input
-            name="password"
-            type="password"
-            autocomplete="current-password"
-            minlength="10"
-            maxlength="72"
-            required
-        /></label>
+          >Contraseña<span class="password-field"
+            ><input
+              name="password"
+              id="auth-password" aria-label="Contraseña"
+              type="password"
+              autocomplete="current-password"
+              minlength="10"
+              maxlength="72"
+              required
+            /><button
+              type="button"
+              id="show-password"
+              aria-controls="auth-password"
+              aria-pressed="false"
+            >
+              Ver
+            </button></span
+          ></label
+        >
         <p class="small">Mínimo 10 caracteres.</p>
         <p id="auth-error" class="error" role="alert"></p>
         <button class="primary" type="submit">Iniciar sesión →</button>
