@@ -3,6 +3,7 @@ import { z } from "zod";
 import { db } from "../config/database.js";
 import { courseById, publicCourse } from "../models/store.js";
 import { HttpError, validate } from "../utils/errors.js";
+import { audit } from "./portal.js";
 const safeUrl = z
   .string()
   .max(1000)
@@ -93,6 +94,7 @@ export function create(req, res) {
     new Date().toISOString(),
   );
   res.status(201).json({ course: courseById(id) });
+  audit(req, "Crear curso", id);
 }
 export function update(req, res) {
   const old = requireCourse(req);
@@ -113,6 +115,7 @@ export function update(req, res) {
   db.prepare(
     "UPDATE enrollments SET completed='[]',score=NULL,certificateId=NULL,completedAt=NULL WHERE courseId=?",
   ).run(old.id);
+  audit(req, "Editar curso y reiniciar avance", old.id);
   res.json({
     course: courseById(old.id),
     message:
@@ -122,5 +125,6 @@ export function update(req, res) {
 export function remove(req, res) {
   const c = requireCourse(req);
   db.prepare("DELETE FROM courses WHERE id=?").run(c.id);
+  audit(req, "Eliminar curso", c.id);
   res.status(204).end();
 }

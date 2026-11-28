@@ -1,7 +1,9 @@
 import { db } from "../config/database.js";
 export const userById = (id) =>
   db
-    .prepare("SELECT id,name,email,role,createdAt FROM users WHERE id=?")
+    .prepare(
+      "SELECT u.id,u.name,u.email,u.role,u.createdAt,p.username,COALESCE(p.bio,'') bio,COALESCE(p.avatar,'🌱') avatar,COALESCE(p.theme,'green') theme,COALESCE(p.active,1) active FROM users u LEFT JOIN profiles p ON p.userId=u.id WHERE u.id=?",
+    )
     .get(id);
 export const courseById = (id) => {
   const c = db.prepare("SELECT * FROM courses WHERE id=?").get(id);
