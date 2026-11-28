@@ -1,3 +1,4 @@
+import { portal } from "./portal.js";
 const $ = (s, root = document) => root.querySelector(s);
 const esc = (s) =>
   String(s ?? "").replace(
@@ -13,6 +14,15 @@ let user = null,
   registering = false,
   renderVersion = 0;
 const main = $("#main");
+const extra = portal({
+  api,
+  esc,
+  notify,
+  getUser: () => user,
+  setUser: (u) => (user = u),
+  sessionUI,
+  main,
+});
 const dateLabel = (value) =>
   new Date(value).toLocaleDateString("es-CO", { timeZone: "America/Bogota" });
 async function api(path, options = {}) {
@@ -47,6 +57,7 @@ function notify(message, error = false) {
   }, 6500);
 }
 function sessionUI() {
+  document.documentElement.dataset.theme = user?.theme || "green";
   document
     .querySelectorAll("[data-private]")
     .forEach((e) => (e.hidden = !user));
@@ -54,7 +65,7 @@ function sessionUI() {
     .querySelectorAll("[data-admin]")
     .forEach((e) => (e.hidden = user?.role !== "admin"));
   $("#session").innerHTML = user
-    ? `<span>${esc(user.name.split(" ")[0])}</span><button id="logout" class="text-button">Salir</button>`
+    ? `<a class="session-profile" href="#profile" aria-label="Mi perfil">${esc(user.avatar || "🌱")} ${esc(user.username || user.name.split(" ")[0])}</a><button id="logout" class="text-button">Salir</button>`
     : '<button id="login" class="text-button">Entrar</button><button id="signup" class="primary">Crear cuenta ↗</button>';
   $("#login")?.addEventListener("click", () => showAuth(false));
   $("#signup")?.addEventListener("click", () => showAuth(true));
@@ -140,7 +151,15 @@ $("#auth-form").addEventListener("submit", async (e) => {
     $("#auth").close();
     e.target.reset();
     sessionUI();
-    await render();
+    const destination = registering
+      ? "#profile"
+      : !location.hash || location.hash === "#home"
+        ? user.role === "admin"
+          ? "#admin"
+          : "#dashboard"
+        : location.hash;
+    if (location.hash !== destination) location.hash = destination;
+    else await render();
     notify("¡Bienvenido a EcoAula!");
   } catch (err) {
     $("#auth-error").textContent = err.message;
@@ -700,10 +719,15 @@ async function render() {
     if (page === "home") home();
     else if (page === "catalog") catalog(id);
     else if (page === "course" && id) await coursePage(id);
-    else if (page === "dashboard") dashboard();
+    else if (page === "dashboard") {
+      dashboard();
+      if (user) await extra.board();
+    } else if (page === "profile") extra.profile();
     else if (page === "support") support();
-    else if (page === "admin") await adminPage();
-    else if (page === "about") about();
+    else if (page === "admin") {
+      await adminPage();
+      if (user?.role === "admin") await extra.adminTools(courses);
+    } else if (page === "about") about();
     else
       main.innerHTML =
         '<section class="container"><h1>Página no encontrada</h1><a href="#home">Volver al inicio →</a></section>';
