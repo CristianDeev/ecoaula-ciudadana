@@ -167,7 +167,7 @@ function catalog() {
         (!category || c.category === category) &&
         (c.title + " " + c.description).toLocaleLowerCase("es").includes(q),
     );
-    $("#result-count").textContent = `${filtered.length} cursos encontrados`;
+    $("#result-count").textContent = `${filtered.length} ${filtered.length === 1 ? "curso encontrado" : "cursos encontrados"}`;
     $("#course-grid").innerHTML =
       filtered.map(card).join("") ||
       '<p class="empty">No encontramos cursos con esos criterios. Prueba otra búsqueda.</p>';

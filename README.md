@@ -35,7 +35,7 @@ Ejecutar en una carpeta de desarrollo donde Node y Git tengan permiso de escritu
 ```sh
 git clone https://github.com/CristianDeev/ecoaula-ciudadana.git
 cd ecoaula-ciudadana
-git checkout v1.0
+git checkout v1.1
 npm ci
 node scripts/setup.mjs
 npm run seed
@@ -116,6 +116,6 @@ Prueba manual sugerida: registrarse → inscribirse → leer y completar leccion
 - `docs/bitacora.md`: decisiones y límites del proceso.
 - `docs/entrega-moodle.md`: texto de entrega.
 
-El tag de entrega es **v1.0**. Se conserva una rama por conjunto de características con PRs. Las revisiones por otro estudiante deben hacerse de verdad; una integración realizada por el propietario no equivale a revisión cruzada.
+El tag de la entrega original es **v1.0** y se conserva. La actualización visual solicitada usa **v1.1**, con imágenes de Gemini y animaciones accesibles. Se conserva una rama por conjunto de características con PRs. Las revisiones por otro estudiante deben hacerse de verdad; una integración realizada por el propietario no equivale a revisión cruzada.
 
 No se requiere hosting. GitHub Pages no ejecuta Express ni SQLite; por eso la aplicación completa se entrega para ejecución local. El repositorio es público y permite al docente consultar el código sin una invitación privada. No se ha enviado nada a Moodle automáticamente.
