@@ -71,7 +71,7 @@ export function drawCertificate(doc, user, course, enrollment) {
   doc
     .fontSize(11)
     .text(
-      `Fecha de finalización: ${enrollment.completedAt.slice(0, 10)}`,
+      `Fecha de finalización: ${new Date(enrollment.completedAt).toLocaleDateString("es-CO", {timeZone:"America/Bogota"})}`,
       70,
       440,
       { width: 702, align: "center" },
