@@ -13,7 +13,8 @@ let user = null,
   registering = false,
   renderVersion = 0;
 const main = $("#main");
-const dateLabel = value => new Date(value).toLocaleDateString("es-CO", {timeZone:"America/Bogota"});
+const dateLabel = (value) =>
+  new Date(value).toLocaleDateString("es-CO", { timeZone: "America/Bogota" });
 async function api(path, options = {}) {
   const res = await fetch("/api" + path, {
     credentials: "same-origin",
@@ -119,13 +120,28 @@ $("#auth-form").addEventListener("submit", async (e) => {
   }
 });
 const courseImages = {
-  'Ambiente': ['gemini-ambiente.webp', 'Imagen conceptual de un río andino rodeado de bosque tropical'],
-  'Ciudadanía': ['gemini-ciudadania.webp', 'Imagen conceptual de jóvenes conversando en una huerta comunitaria'],
-  'Pensamiento crítico': ['gemini-pensamiento.webp', 'Imagen conceptual de un cuaderno de campo, una lupa y herramientas de investigación']
+  Ambiente: [
+    "gemini-ambiente.webp",
+    "Imagen conceptual de un río andino rodeado de bosque tropical",
+  ],
+  Ciudadanía: [
+    "gemini-ciudadania.webp",
+    "Imagen conceptual de jóvenes conversando en una huerta comunitaria",
+  ],
+  "Pensamiento crítico": [
+    "gemini-pensamiento.webp",
+    "Imagen conceptual de un cuaderno de campo, una lupa y herramientas de investigación",
+  ],
 };
 function art(c) {
- const [file, alt] = courseImages[c.category] || courseImages.Ambiente;
- return '<img src="assets/' + file + '" alt="' + alt + '" width="900" height="506" loading="lazy" decoding="async">';
+  const [file, alt] = courseImages[c.category] || courseImages.Ambiente;
+  return (
+    '<img src="assets/' +
+    file +
+    '" alt="' +
+    alt +
+    '" width="900" height="506" loading="lazy" decoding="async">'
+  );
 }
 function card(c) {
   const e = mine.enrollments.find((x) => x.courseId === c.id);
@@ -408,7 +424,10 @@ function editor(existing) {
     );
   }
   draw();
-  $("#editor").scrollIntoView({ behavior: "smooth" });
+  $("#editor").scrollIntoView({
+    behavior:
+      document.documentElement.dataset.motion === "reduced" ? "auto" : "smooth",
+  });
   $("#cancel-edit").addEventListener("click", () =>
     $("#editor").replaceChildren(),
   );
@@ -500,7 +519,11 @@ async function render() {
 }
 window.addEventListener("hashchange", () => {
   render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior:
+      document.documentElement.dataset.motion === "reduced" ? "auto" : "smooth",
+  });
 });
 try {
   user = (await api("/auth/me")).user;
