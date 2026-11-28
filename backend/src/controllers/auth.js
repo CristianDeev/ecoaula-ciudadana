@@ -72,6 +72,11 @@ export async function login(req, res) {
       "$2b$12$ivYmCnSB6QP7CUyTBMh8I.0wp0kIq0Zvj0IP6KoZ3.ZQON6Yc3Tmm",
   );
   if (!u || !ok) throw new HttpError(401, "Credenciales inválidas.");
+  if (!userById(u.id).active)
+    throw new HttpError(
+      403,
+      "Tu cuenta está suspendida. Contacta al administrador del aula.",
+    );
   res.json({ user: session(req, res, u.id) });
 }
 export function logout(req, res) {

@@ -157,3 +157,19 @@ curl -b cookies.txt -X POST http://localhost:3000/api/auth/logout
 ```
 
 En PowerShell usar `curl.exe` y ajustar comillas si es necesario; la colección de pruebas Supertest evita diferencias de shell. El archivo de cookies es una credencial local y debe eliminarse tras la demostración, nunca agregarse al repositorio.
+
+## Perfiles y administración (v2.1)
+
+| Método | Ruta | Acceso | Contrato |
+|---|---|---|---|
+| PUT | /auth/profile | Sesión propia | name, username, bio, avatar, theme; devuelve user |
+| GET | /announcements | Sesión | Avisos visibles según rol e inscripción |
+| GET | /admin/users | Admin | Cuentas y estado, sin contraseñas |
+| PATCH | /admin/users/:id | Admin | role (admin/student), active (boolean); revoca sesiones |
+| POST | /admin/announcements | Admin | title, body, courseId (UUID/null), published (boolean) |
+| PUT | /admin/announcements/:id | Admin | Mismos campos; actualiza aviso |
+| PATCH | /admin/courses/:id/publication | Admin | published; conserva progreso |
+| GET | /admin/activity | Admin | Últimas 100 acciones |
+| GET | /admin/report.csv | Admin | CSV de seguimiento |
+
+Avatar: 🌱/🌻/🌳/🦋/🐝/🌎/🍄/🐢. Tema: green/sky/purple. Username único de 3–24 letras minúsculas, números o guion bajo. Véase roles-y-perfiles.md para permisos y restricciones.

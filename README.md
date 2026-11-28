@@ -23,6 +23,8 @@ El desarrollo inicial fue realizado con asistencia de Codex desde la cuenta del 
 - Panel de administración con usuarios, inscripciones, resultados y apoyos propuestos.
 - Micro-mecenazgo académico: registro de intención de aporte única o mensual en COP, sin cobro ni tarjeta. No es una pasarela de pagos.
 - Tres cursos iniciales, recursos y diseño adaptable a móviles.
+- Perfil editable: nombre, usuario único, biografía privada, ocho avatares y tres colores.
+- Gestión de roles, suspensión/reactivación, avisos generales o por curso, publicación sin reiniciar avance, CSV e historial. Véase `docs/roles-y-perfiles.md`.
 
 ## Requisitos
 
@@ -35,7 +37,7 @@ Ejecutar en una carpeta de desarrollo donde Node y Git tengan permiso de escritu
 ```sh
 git clone https://github.com/CristianDeev/ecoaula-ciudadana.git
 cd ecoaula-ciudadana
-git checkout v2.0
+git checkout v2.1
 npm ci
 node scripts/setup.mjs
 npm run seed

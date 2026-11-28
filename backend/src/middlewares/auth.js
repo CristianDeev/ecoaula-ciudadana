@@ -18,6 +18,7 @@ export function optionalAuth(req, res, next) {
         .get(p.jti, Date.now());
       if (s && s.userId === p.sub) {
         req.user = userById(p.sub);
+        if (!req.user?.active) req.user = null;
         req.sessionId = p.jti;
       }
     } catch {}

@@ -5,6 +5,7 @@ import * as account from "../controllers/auth.js";
 import * as courses from "../controllers/courses.js";
 import * as learning from "../controllers/learning.js";
 import { auth, admin } from "../middlewares/auth.js";
+import * as portal from "../controllers/portal.js";
 export const api = Router();
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -33,3 +34,12 @@ api.get("/courses/:id/notes", auth, learning.getNote);
 api.put("/courses/:id/notes", auth, learning.saveNote);
 api.post("/contributions", auth, learning.contribute);
 api.get("/admin/stats", auth, admin, learning.stats);
+api.put("/auth/profile", auth, portal.profile);
+api.get("/announcements", auth, portal.announcements);
+api.get("/admin/users", auth, admin, portal.users);
+api.patch("/admin/users/:id", auth, admin, portal.manageUser);
+api.post("/admin/announcements", auth, admin, portal.saveAnnouncement);
+api.put("/admin/announcements/:id", auth, admin, portal.saveAnnouncement);
+api.patch("/admin/courses/:id/publication", auth, admin, portal.publish);
+api.get("/admin/activity", auth, admin, portal.activity);
+api.get("/admin/report.csv", auth, admin, portal.report);

@@ -1,0 +1,94 @@
+html[data-theme="sky"] {
+  --green: #7cd6ff;
+}
+html[data-theme="purple"] {
+  --green: #b79cff;
+}
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.profile-avatar {
+  font-size: 64px;
+  line-height: 1.2;
+  display: inline-block;
+}
+.avatar-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.avatar-options label {
+  position: relative;
+  cursor: pointer;
+}
+.avatar-options input {
+  position: absolute;
+  width: 1px;
+  min-height: 1px;
+  opacity: 0;
+}
+.avatar-options span {
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: white;
+}
+.avatar-options input:checked + span {
+  background: var(--green);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.avatar-options input:focus-visible + span {
+  outline: 4px solid #5b3df5;
+  outline-offset: 4px;
+}
+.preserve-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.account-card {
+  overflow-wrap: anywhere;
+}
+.account-card h3 {
+  margin-top: 16px;
+}
+.account-card button {
+  margin-top: 16px;
+}
+.announcement-board {
+  margin-block: 32px;
+}
+.announcement-board .panel,
+#announcement-list .panel {
+  margin-block: 24px;
+}
+.session-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  min-height: 48px;
+}
+.admin-tabs {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .session-profile {
+    font-size: 16px;
+    max-width: 135px;
+    overflow: hidden;
+  }
+  .profile-summary {
+    gap: 16px;
+  }
+  .profile-avatar {
+    font-size: 52px;
+  }
+}
