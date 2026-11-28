@@ -13,8 +13,8 @@ function updateMotion() {
   const reduced = preference ? preference === "reduced" : media.matches;
   document.documentElement.dataset.motion = reduced ? "reduced" : "full";
   control.textContent = reduced
-    ? "▷ Activar animaciones"
-    : "Ⅱ Pausar animaciones";
+    ? "▶ Activar movimiento"
+    : "Ⅱ Pausar movimiento";
   control.setAttribute("aria-pressed", String(reduced));
   if (reduced)
     document.querySelectorAll("[data-reveal]").forEach((node) => {
@@ -47,9 +47,20 @@ if ("IntersectionObserver" in window) {
   );
 }
 function enhance() {
+  document.querySelectorAll("table").forEach((table) => {
+    const labels = [...table.querySelectorAll("thead th")].map(
+      (th) => th.textContent,
+    );
+    table.querySelectorAll("tbody tr").forEach((row) =>
+      [...row.cells].forEach((cell, index) => {
+        if (!cell.hasAttribute("data-label") && cell.colSpan === 1)
+          cell.setAttribute("data-label", labels[index] || "Dato");
+      }),
+    );
+  });
   document
     .querySelectorAll(
-      "main .card, main .stat, main .section-head, main .banner, main .hero > div, main .panel",
+      "main .card, main .stat, main .section-head, main .banner, main .hero > div, main .panel, main .how-card, main .category-tile",
     )
     .forEach((node) => {
       if (node.hasAttribute("data-reveal")) return;
@@ -60,7 +71,7 @@ function enhance() {
       revealObserver?.observe(node);
     });
   const current = (location.hash || "#home").split("/")[0];
-  document.querySelectorAll("header nav a").forEach((link) => {
+  document.querySelectorAll("header nav a, .mobile-nav a").forEach((link) => {
     if (link.getAttribute("href") === current)
       link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
