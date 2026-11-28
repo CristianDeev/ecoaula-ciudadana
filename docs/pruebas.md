@@ -48,3 +48,5 @@ Verificación adicional: certificados normal y con nombre/título largos renderi
 Panel administrativo verificado en navegador: login de admin de prueba y creación de curso en borrador con lección y cuestionario. Se corrigió la validación HTML del campo de recurso interno PDF para permitir editar cursos de la semilla sin bloquear el formulario.
 
 Instalación limpia efectuada desde GitHub sobre el commit c490121: npm ci, setup, semilla y npm test completados; health 200, frontend 200 y tres cursos comprobados con servidor en puerto temporal. La copia local de demostración quedó en una carpeta de desarrollo fuera de Documentos para evitar la restricción de escritura detectada.
+
+Actualización visual v1.1: cuatro recursos WebP cargados correctamente; pausa de animaciones comprobada (animation-name none), reactivación, menú activo y búsqueda del catálogo verificados en navegador. Las nueve pruebas de integración continúan pasando.

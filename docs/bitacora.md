@@ -17,3 +17,5 @@ Fecha de trabajo: 27 de noviembre de 2026, zona America/Bogota. GitHub puede mos
 La asistencia de IA está declarada en README. No se consultó Claude porque no fue necesario para implementar los casos de uso. El contenido educativo es una introducción general y no ofrece asesoría jurídica. Las mejoras futuras posibles son pasarela con webhooks, administración de roles con auditoría, versiones de cursos sin reiniciar avances y recuperación de cuentas por correo.
 
 La revisión de dependencias detectó una alerta de Zod 3. Se actualizó a Zod 4.6.7 y se repitieron los nueve escenarios satisfactoriamente; npm audit dejó de reportar vulnerabilidades. Se ajustó la longitud de contraseña a 72 bytes UTF-8 y se sustituyeron estilos inline por progress nativo.
+
+Mejora visual posterior: se sustituyeron las ilustraciones de cursos por tres imágenes creadas en Google Gemini, optimizadas a cuatro archivos WebP. Se añadieron microinteracciones y animación con opción de pausa y soporte de movimiento reducido. Tag original v1.0 preservado; mejora visual v1.1.
